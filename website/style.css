@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #111316;
+  color: #e8eaed;
+  line-height: 1.5;
+}
+
+/* Bovenbalk */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 28px;
+  background-color: #181b20;
+  border-bottom: 1px solid #262b33;
+}
+
+header > a {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+header a {
+  color: #e8eaed;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+nav a {
+  font-size: 14px;
+  color: #a1a9b5;
+}
+
+nav a:hover {
+  color: #e8eaed;
+}
+
+button {
+  font-family: inherit;
+  background-color: #22272f;
+  color: #e8eaed;
+  border: 1px solid #323944;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #2d333d;
+  border-color: #464f5e;
+}
+
+/* Hoofdinhoud */
+main {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+section {
+  padding-bottom: 36px;
+  border-bottom: 1px solid #262b33;
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+h1, h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Task breaker */
+#task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#task-input {
+  flex: 1;
+  font-family: inherit;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #323944;
+  background-color: #181b20;
+  color: #e8eaed;
+  font-size: 14px;
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: #5a6577;
+}
+
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: #181b20;
+  border-radius: 10px;
+}
+
+#task-list li span {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* Focus timer */
+#timer {
+  text-align: center;
+}
+
+#timer-display {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+#timer-mode {
+  color: #8f98a6;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+#timer div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#timer div p {
+  width: 100%;
+  font-size: 13px;
+  color: #8f98a6;
+  margin-bottom: 2px;
+}
+
+/* Study helpers */
+#break-tip {
+  margin-bottom: 14px;
+  color: #b4bcc8;
+  font-size: 14px;
+}
