@@ -27,4 +27,4 @@ A browser isn't allowed to edit system files, so for that we want a local Python
 - add sites to the `hosts` file and remove them after the timer ends
 - something so you can't just close it via task manager
 
-No idea if all of this works smoothly with admin rights and the browser, so we'll test it separately first before putting too much time into it. For demos we'll put in an easy off switch anyway.
+No idea if all of this works smoothly with admin rights and the browser, so we'll test it separately first before putting too much time into it. For demos we'll put in an easy off switch anyway. 
