@@ -1,0 +1,71 @@
+name: Sync PLAN.md to Discord
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'PLAN.md'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send PLAN.md to Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_PLAN_WEBHOOK }}
+          MESSAGE_ID: ${{ secrets.DISCORD_PLAN_MESSAGE_ID }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, re, urllib.request
+
+          with open("PLAN.md", "r", encoding="utf-8") as f:
+              text = f.read().strip()
+
+          # Remove the local image markdown so it doesn't show up as raw text
+          text = re.sub(r'!\[.*?\]\(assets/spider-diagram\.png\)\s*', '', text)
+
+          # Discord embed description has a 4096-character limit
+          if len(text) > 4000:
+              text = text[:3990] + "\n\n*(truncated)*"
+
+          payload = {
+              "embeds": [{
+                  "description": text,
+                  "color": 0x5865F2,
+                  "image": {
+                      "url": "https://raw.githubusercontent.com/matteo-delbroek/Noding/main/assets/spider-diagram.png"
+                  },
+                  "footer": {
+                      "text": "Auto-synced from GitHub • PLAN.md"
+                  }
+              }]
+          }
+
+          webhook = os.environ["WEBHOOK_URL"]
+          msg_id = os.environ.get("MESSAGE_ID", "").strip()
+
+          if msg_id:
+              url = f"{webhook}/messages/{msg_id}"
+              method = "PATCH"
+          else:
+              url = f"{webhook}?wait=true"
+              method = "POST"
+
+          req = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "GitHub-Actions-Plan-Sync"
+              },
+              method=method
+          )
+
+          with urllib.request.urlopen(req) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+              if not msg_id:
+                  print("NEW MESSAGE_ID:", data.get("id"))
+          EOF
