@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noding</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a href="#">Noding</a>
+
+    <nav>
+      <a href="#tasks">Tasks</a>
+      <a href="#timer">Timer</a>
+      <a href="#helpers">Helpers</a>
+      <button type="button" id="focus-btn">Focus mode</button>
+      <button type="button" id="contrast-btn">High contrast</button>
+      <button type="button" id="blocker-btn">Blocker: off</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="tasks">
+      <h1>Task breaker</h1>
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Big task or 5-min step..." required>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul id="task-list">
+        <li>
+          <input type="checkbox">
+          <span>Example 5-min step</span>
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="timer">
+      <h2>Focus timer</h2>
+      <p id="timer-display">25:00</p>
+      <p id="timer-mode">Work</p>
+
+      <div>
+        <button type="button" id="start-btn">Start</button>
+        <button type="button" id="pause-btn">Pause</button>
+        <button type="button" id="reset-btn">Reset</button>
+      </div>
+
+      <div>
+        <p>Ambient sound</p>
+        <button type="button" data-sound="none">Off</button>
+        <button type="button" data-sound="lofi">Lofi</button>
+        <button type="button" data-sound="rain">Rain</button>
+        <button type="button" data-sound="brown">Brown noise</button>
+      </div>
+    </section>
+
+    <section id="helpers">
+      <h2>Study helpers</h2>
+      <p id="break-tip">Break idea: grab some water or stretch your shoulders.</p>
+      <button type="button" id="flashcards-btn">Open flashcards</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+
+</body>
+</html>

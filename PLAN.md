@@ -39,6 +39,7 @@
 
 **FocusNest** is a free, clean, dark-mode study screen that keeps everything a student needs for a focus session in one place:
 
+<<<<<<< HEAD
 - a **focus timer** (Pomodoro-style)
 - a **mini to-do list** for this session only
 - **background sounds** (rain, lo-fi, white noise)
@@ -603,3 +604,6 @@ Create a `CREDITS.md` file and list:
 ---
 
 *Built by [Team Name] for Cosmo Hacks 2026. Good luck, team! 🚀*
+=======
+No idea if all of this works smoothly with admin rights and the browser, so we'll test it separately first before putting too much time into it. For demos we'll put in an easy off switch anyway. 
+>>>>>>> fbc5714a2a825bd46145893a088be2e8f33315e7
